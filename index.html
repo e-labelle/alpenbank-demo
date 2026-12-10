@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlpenBank AG | Personal Banking Services</title>
+<meta name="description" content="AlpenBank AG personal banking: accounts, loans, cards and digital banking, with Sophia, our AI banking assistant, available by chat and voice.">
+<link rel="icon" type="image/png" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==========================
+   DESIGN TOKENS
+   ========================== */
+
+:root{
+    --ink:#24303F;
+    --ink-strong:#18212C;
+    --muted:#5B6675;
+    --accent:#F78B3D;
+    --accent-soft:#FFB347;
+    --accent-text:#C2410C;
+    --tint:#FFF5EB;
+    --bg:#FAFAF9;
+    --surface:#FFFFFF;
+    --line:#E7E9EE;
+    --online:#22A06B;
+
+    --radius:12px;
+    --radius-lg:20px;
+    --shadow-sm:0 1px 2px rgba(24,33,44,.06), 0 2px 8px rgba(24,33,44,.06);
+    --shadow-md:0 8px 28px rgba(24,33,44,.12);
+    --container:1200px;
+    --gutter:24px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:88px;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+}
+
+img{
+    display:block;
+    max-width:100%;
+}
+
+a{
+    color:inherit;
+}
+
+.container{
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 var(--gutter);
+}
+
+.icon{
+    width:22px;
+    height:22px;
+    flex:none;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+:focus-visible{
+    outline:3px solid var(--accent);
+    outline-offset:2px;
+}
+
+/* ==========================
+   BUTTONS
+   ========================== */
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 20px;
+    border:1px solid transparent;
+    border-radius:var(--radius);
+    font:inherit;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
+    transition:background .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.btn:hover{
+    transform:translateY(-1px);
+}
+
+.btn-primary{
+    background:var(--ink);
+    color:#fff;
+}
+
+.btn-primary:hover{
+    background:var(--ink-strong);
+}
+
+.btn-secondary{
+    background:var(--surface);
+    color:var(--ink);
+    border-color:var(--line);
+}
+
+.btn-secondary:hover{
+    border-color:var(--ink);
+}
+
+.btn-sm{
+    padding:9px 16px;
+    font-size:14px;
+}
+
+/* ==========================
+   HEADER
+   ========================== */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(1.4) blur(8px);
+    border-bottom:1px solid var(--line);
+}
+
+.nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    height:72px;
+}
+
+.logo img{
+    height:40px;
+    width:auto;
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    font-weight:500;
+    font-size:15px;
+    color:var(--muted);
+}
+
+.nav-links a:hover{
+    color:var(--ink);
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.hotline{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    text-decoration:none;
+    font-size:14px;
+    line-height:1.25;
+}
+
+.hotline .icon{
+    color:var(--accent-text);
+}
+
+.hotline small{
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.hotline strong{
+    font-weight:600;
+}
+
+/* ==========================
+   HERO
+   ========================== */
+
+.hero{
+    background:
+        radial-gradient(900px 400px at 85% 10%, rgba(255,179,71,.22), transparent 60%),
+        linear-gradient(180deg, var(--tint), var(--bg));
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:48px;
+    align-items:center;
+    padding-top:56px;
+    padding-bottom:56px;
+}
+
+.hero-grid > div{
+    min-width:0;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 12px;
+    border-radius:999px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    color:var(--accent-text);
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.02em;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(32px, 4vw, 48px);
+    line-height:1.12;
+    letter-spacing:-.02em;
+    color:var(--ink-strong);
+    margin-bottom:16px;
+}
+
+.hero h1 span{
+    color:var(--accent-text);
+}
+
+.lead{
+    font-size:18px;
+    color:var(--muted);
+    max-width:560px;
+    margin-bottom:28px;
+}
+
+.cta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:32px;
+}
+
+.trust{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:12px 24px;
+    list-style:none;
+    max-width:560px;
+}
+
+.trust li{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+    font-weight:500;
+}
+
+.trust .icon{
+    color:var(--accent-text);
+}
+
+.portrait{
+    position:relative;
+    justify-self:center;
+    width:min(100%, 360px);
+}
+
+.portrait img{
+    width:100%;
+    height:auto;
+    aspect-ratio:640 / 930;
+    object-fit:cover;
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-md);
+}
+
+.dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--online);
+    box-shadow:0 0 0 4px rgba(34,160,107,.18);
+    flex:none;
+}
+
+/* ==========================
+   SECTIONS
+   ========================== */
+
+.section{
+    padding-top:72px;
+    padding-bottom:24px;
+}
+
+.section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 36px;
+}
+
+.section-head h2{
+    font-size:clamp(26px, 3vw, 34px);
+    letter-spacing:-.01em;
+    color:var(--ink-strong);
+    margin-bottom:8px;
+}
+
+.section-head p{
+    color:var(--muted);
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0,1fr));
+    gap:20px;
+}
+
+.card{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    padding:24px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-sm);
+    transition:transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-md);
+}
+
+.card-icon{
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    border-radius:var(--radius);
+    background:var(--tint);
+    color:var(--accent-text);
+    margin-bottom:16px;
+}
+
+.card h3{
+    font-size:18px;
+    margin-bottom:8px;
+}
+
+.card p{
+    color:var(--muted);
+    font-size:15px;
+    margin-bottom:20px;
+}
+
+.link-btn{
+    margin-top:auto;
+    align-self:flex-start;
+    padding:0;
+    border:none;
+    background:none;
+    font:inherit;
+    font-weight:600;
+    font-size:15px;
+    color:var(--ink);
+    cursor:pointer;
+}
+
+.link-btn:hover{
+    color:var(--accent-text);
+}
+
+/* Try asking Sophia */
+
+.ask{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:20px;
+}
+
+.ask-col{
+    padding:24px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+}
+
+.ask-col h3{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:15px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--muted);
+    margin-bottom:16px;
+}
+
+.lang{
+    display:inline-grid;
+    place-items:center;
+    width:30px;
+    height:22px;
+    border-radius:6px;
+    background:var(--ink);
+    color:#fff;
+    font-size:11px;
+    letter-spacing:.04em;
+}
+
+.chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.chip{
+    padding:9px 14px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:var(--bg);
+    color:var(--ink);
+    font:inherit;
+    font-size:14px;
+    text-align:left;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+}
+
+.chip:hover{
+    border-color:var(--accent);
+    background:var(--tint);
+}
+
+/* ==========================
+   FOOTER
+   ========================== */
+
+footer{
+    margin-top:72px;
+    background:var(--ink);
+    color:#D5DAE1;
+    font-size:14px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr 1fr;
+    gap:40px;
+    padding-top:48px;
+    padding-bottom:40px;
+}
+
+footer h4{
+    color:#fff;
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+footer ul{
+    list-style:none;
+    display:grid;
+    gap:6px;
+}
+
+footer a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+}
+
+footer a:hover{
+    text-decoration:underline;
+}
+
+.footer-brand p{
+    max-width:320px;
+    margin-top:8px;
+}
+
+.footer-bottom{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:8px;
+    padding-top:20px;
+    padding-bottom:24px;
+    border-top:1px solid rgba(255,255,255,.12);
+    color:#AEB6C2;
+    font-size:13px;
+}
+
+/* ==========================
+   SOPHIA FLOATING ASSISTANT
+   ========================== */
+
+.assistant{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:999;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:12px;
+    transition:opacity .2s ease;
+}
+
+.assistant.is-hidden{
+    opacity:0;
+    pointer-events:none;
+}
+
+.assistant-menu{
+    width:280px;
+    padding:8px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-md);
+}
+
+.assistant-menu[hidden]{
+    display:none;
+}
+
+.menu-head{
+    border-bottom:1px solid var(--line);
+    padding:10px 12px 12px;
+    margin-bottom:6px;
+}
+
+.menu-head strong{
+    display:block;
+    font-size:15px;
+}
+
+.menu-head small{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.menu-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    padding:10px 12px;
+    border:none;
+    border-radius:var(--radius);
+    background:none;
+    font:inherit;
+    text-align:left;
+    color:var(--ink);
+    cursor:pointer;
+}
+
+.menu-item:hover{
+    background:var(--tint);
+}
+
+.menu-item .card-icon{
+    width:38px;
+    height:38px;
+    margin:0;
+}
+
+.menu-item strong{
+    display:block;
+    font-size:15px;
+}
+
+.menu-item small{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.assistant-toggle{
+    position:relative;
+    width:64px;
+    height:64px;
+    padding:0;
+    border:3px solid #fff;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:var(--shadow-md);
+    cursor:pointer;
+    transition:transform .15s ease;
+}
+
+.assistant-toggle:hover{
+    transform:scale(1.05);
+}
+
+.assistant-toggle img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.assistant-toggle .dot{
+    position:absolute;
+    right:1px;
+    bottom:3px;
+    border:2px solid #fff;
+    box-shadow:none;
+    width:14px;
+    height:14px;
+}
+
+/* ==========================
+   HIDE NATIVE LAUNCHERS
+   ========================== */
+
+#webchatWindowToggleButton,
+.webrtc_widget_call_button{
+    display:none !important;
+}
+
+/* ==========================
+   VOICE WIDGET
+   Hidden until a voice call is started (body.voice-active)
+   ========================== */
+
+.webrtc_widget_content_container{
+    display:none !important;
+    position:fixed !important;
+    right:25px !important;
+    bottom:120px !important;
+    z-index:99998 !important;
+    border-radius:18px !important;
+    border:2px solid var(--accent) !important;
+    background:var(--ink) !important;
+    box-shadow:0 10px 25px rgba(0,0,0,.18) !important;
+    transition:all .25s ease !important;
+}
+
+body.voice-active .webrtc_widget_content_container{
+    display:flex !important;
+}
+
+body:not(.voice-active) .webrtc_widget_outer_wrapper{
+    display:none !important;
+}
+
+/* AlpenBank Voice Widget Branding */
+
+.webrtc_widget_avatar svg circle,
+.webrtc_widget_avatar svg path{
+    stroke:var(--accent) !important;
+}
+
+.webrtc_widget_agent_name,
+.webrtc_widget_content{
+    color:white !important;
+}
+
+/* ==========================
+   TRANSCRIPT POSITIONING
+   Keep the transcript above the voice controls so it never covers them.
+   ========================== */
+
+.webrtc_widget_transcript_section{
+    position:fixed !important;
+    right:25px !important;
+    bottom:210px !important;
+    width:min(360px, calc(100vw - 50px)) !important;
+    max-height:calc(100vh - 250px) !important;
+    overflow:hidden !important;
+    z-index:99997 !important;
+    pointer-events:auto !important;
+}
+
+.webrtc_widget_transcript_wrapper,
+.webrtc_transcript_container{
+    max-height:calc(100vh - 250px) !important;
+    overflow-y:auto !important;
+}
+
+/* ==========================
+   RESPONSIVE
+   ========================== */
+
+@media(max-width:1024px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .cards{
+        grid-template-columns:repeat(2, minmax(0,1fr));
+    }
+}
+
+@media(max-width:900px){
+
+    .hero-grid{
+        grid-template-columns:1fr;
+        gap:40px;
+        padding-top:40px;
+    }
+
+    .portrait{
+        width:min(100%, 300px);
+    }
+
+    .ask,
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:768px){
+
+    :root{
+        --gutter:16px;
+    }
+
+    .hotline small,
+    .nav-actions .btn{
+        display:none;
+    }
+
+    .trust,
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .webrtc_widget_content_container{
+        right:15px !important;
+        bottom:105px !important;
+        max-width:220px !important;
+    }
+
+    .webrtc_widget_transcript_section{
+        right:15px !important;
+        bottom:195px !important;
+        width:min(220px, calc(100vw - 30px)) !important;
+        max-height:calc(100vh - 230px) !important;
+    }
+
+    .webrtc_widget_transcript_wrapper,
+    .webrtc_transcript_container{
+        max-height:calc(100vh - 230px) !important;
+    }
+
+    .assistant{
+        right:16px;
+        bottom:16px;
+    }
+
+    .assistant-menu{
+        width:min(280px, calc(100vw - 32px));
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    *{
+        transition:none !important;
+        scroll-behavior:auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Line icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+</svg>
+
+<header>
+    <div class="container nav">
+
+        <a class="logo" href="#top" aria-label="AlpenBank AG home">
+            <img src="alpenbank_logo_header.png" alt="AlpenBank AG" width="139" height="40">
+        </a>
+
+        <nav aria-label="Main">
+            <ul class="nav-links">
+                <li><a href="#services">Accounts</a></li>
+                <li><a href="#services">Loans</a></li>
+                <li><a href="#services">Cards</a></li>
+                <li><a href="#ask">Ask Sophia</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <a class="hotline" href="tel:+4312345000">
+                <svg class="icon"><use href="#i-phone"/></svg>
+                <span><small>24/7 Support</small><strong>+43 1 234 5000</strong></span>
+            </a>
+            <button class="btn btn-primary btn-sm" type="button" data-action="chat">Chat with Sophia</button>
+        </div>
+
+    </div>
+</header>
+
+<main id="top">
+
+    <section class="hero">
+        <div class="container hero-grid">
+
+            <div>
+                <span class="eyebrow">AI-assisted banking · EN / FR</span>
+
+                <h1>Modern banking, with <span>personal assistance</span>.</h1>
+
+                <p class="lead">
+                    Accounts, loans, cards and digital banking from AlpenBank AG.
+                    Questions? Sophia, our AI banking assistant, answers by chat or voice, any time.
+                </p>
+
+                <div class="cta">
+                    <button class="btn btn-primary" type="button" data-action="chat">
+                        <svg class="icon"><use href="#i-chat"/></svg> Chat with Sophia
+                    </button>
+                    <button class="btn btn-secondary" type="button" data-action="voice">
+                        <svg class="icon"><use href="#i-phone"/></svg> Call Sophia
+                    </button>
+                </div>
+
+                <ul class="trust">
+                    <li><svg class="icon"><use href="#i-shield"/></svg> Deposits protected up to EUR 100,000</li>
+                    <li><svg class="icon"><use href="#i-clock"/></svg> 24/7 card blocking</li>
+                    <li><svg class="icon"><use href="#i-bolt"/></svg> SEPA Instant transfers in seconds</li>
+                    <li><svg class="icon"><use href="#i-globe"/></svg> Service in English &amp; French</li>
+                </ul>
+            </div>
+
+            <div class="portrait">
+                <img src="sophia_hero.webp" alt="Sophia, AlpenBank's AI banking assistant" width="640" height="930">
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section container" id="services">
+
+        <div class="section-head">
+            <h2>Banking services</h2>
+            <p>Everything you need for everyday banking, in branch, online and in the app.</p>
+        </div>
+
+        <div class="cards">
+
+            <article class="card">
+                <div class="card-icon"><svg class="icon"><use href="#i-wallet"/></svg></div>
+                <h3>Personal Banking</h3>
+                <p>Checking, savings, youth and business accounts for everyday banking.</p>
+                <button class="link-btn" type="button" data-action="chat" data-question="What types of accounts does AlpenBank offer?">Ask Sophia →</button>
+            </article>
+
+            <article class="card">
+                <div class="card-icon"><svg class="icon"><use href="#i-home"/></svg></div>
+                <h3>Loans</h3>
+                <p>Personal loans, vehicle financing and home financing solutions.</p>
+                <button class="link-btn" type="button" data-action="chat" data-question="How long does a loan decision take?">Ask Sophia →</button>
+            </article>
+
+            <article class="card">
+                <div class="card-icon"><svg class="icon"><use href="#i-card"/></svg></div>
+                <h3>Cards</h3>
+                <p>Debit and credit cards, with instant blocking in the app.</p>
+                <button class="link-btn" type="button" data-action="chat" data-question="How do I block my card immediately?">Ask Sophia →</button>
+            </article>
+
+            <article class="card">
+                <div class="card-icon"><svg class="icon"><use href="#i-device"/></svg></div>
+                <h3>Digital Banking</h3>
+                <p>Secure online and mobile banking with 24/7 account access.</p>
+                <button class="link-btn" type="button" data-action="chat" data-question="How can I reset my online banking password?">Ask Sophia →</button>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="section container" id="ask">
+
+        <div class="section-head">
+            <h2>Try asking Sophia</h2>
+            <p>Click a question to open the chat and send it, or start a call and ask it out loud.</p>
+        </div>
+
+        <div class="ask">
+
+            <div class="ask-col" lang="en">
+                <h3><span class="lang">EN</span> English</h3>
+                <div class="chips">
+                    <button class="chip" type="button" data-action="chat" data-question="What is the 24/7 support number?">What is the 24/7 support number?</button>
+                    <button class="chip" type="button" data-action="chat" data-question="What interest does the savings account pay?">What interest does the savings account pay?</button>
+                    <button class="chip" type="button" data-action="chat" data-question="Are any branches open on Saturdays?">Are any branches open on Saturdays?</button>
+                    <button class="chip" type="button" data-action="chat" data-question="How much does a transfer outside the SEPA area cost?">How much does a transfer outside SEPA cost?</button>
+                </div>
+            </div>
+
+            <div class="ask-col" lang="fr">
+                <h3><span class="lang">FR</span> Français</h3>
+                <div class="chips">
+                    <button class="chip" type="button" data-action="chat" data-question="J'ai perdu ma carte bancaire, que dois-je faire ?">J'ai perdu ma carte bancaire, que dois-je faire ?</button>
+                    <button class="chip" type="button" data-action="chat" data-question="Comment ouvrir un compte et quels documents faut-il ?">Comment ouvrir un compte ?</button>
+                    <button class="chip" type="button" data-action="chat" data-question="Quelle est la limite de retrait journalière ?">Quelle est la limite de retrait journalière ?</button>
+                    <button class="chip" type="button" data-action="chat" data-question="Combien coûte le compte Giro Classic ?">Combien coûte le compte Giro Classic ?</button>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer id="contact">
+
+    <div class="container footer-grid">
+
+        <div class="footer-brand">
+            <h4>AlpenBank AG</h4>
+            <p>Personal banking for Austria and Germany, with Sophia, our AI banking assistant, available by chat and voice.</p>
+        </div>
+
+        <div>
+            <h4>Branches</h4>
+            <ul>
+                <li>Austria: Vienna · Salzburg · Innsbruck · Graz</li>
+                <li>Germany: Munich · Düsseldorf</li>
+                <li>Mon–Fri 9:00–16:00</li>
+                <li>Sat 9:00–12:00 (Vienna &amp; Salzburg)</li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Contact</h4>
+            <ul>
+                <li>24/7 card blocking &amp; fraud: <a href="tel:+4312345000">+43 1 234 5000</a></li>
+                <li>General enquiries: Mon–Fri 8:00–20:00, Sat 9:00–14:00</li>
+                <li>Vienna branch: <a href="tel:+4312345678">+43 1 234 5678</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+        <span>Fictional bank for training and demonstration purposes only.</span>
+        <span>Powered by NICE CXone &amp; Cognigy AI</span>
+    </div>
+
+</footer>
+
+<!-- SOPHIA ASSISTANT -->
+
+<div class="assistant" id="assistant">
+
+    <div class="assistant-menu" id="assistantMenu" hidden>
+        <div class="menu-head">
+            <strong>Talk to Sophia</strong>
+            <small>AI banking assistant · EN / FR</small>
+        </div>
+
+        <!-- Voice first -->
+        <button class="menu-item" type="button" data-action="voice">
+            <span class="card-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+            <span><strong>Start a voice call</strong><small>Talk to Sophia in your browser</small></span>
+        </button>
+
+        <button class="menu-item" type="button" data-action="chat">
+            <span class="card-icon"><svg class="icon"><use href="#i-chat"/></svg></span>
+            <span><strong>Start a chat</strong><small>Type your question</small></span>
+        </button>
+    </div>
+
+    <button class="assistant-toggle" id="assistantToggle" type="button"
+            aria-label="Open banking assistant" aria-expanded="false" aria-controls="assistantMenu">
+        <img src="sophia_avatar_160.webp" alt="" width="64" height="64">
+        <span class="dot" aria-hidden="true"></span>
+    </button>
+
+</div>
+
+<!-- Cognigy (versions pinned so a new release can't change the widget markup unexpectedly) -->
+
+<script src="https://github.com/Cognigy/Webchat/releases/download/v3.54.0/webchat.js"></script>
+<script src="https://github.com/Cognigy/click-to-call-widget/releases/download/0.1.1/webRTCWidget.js"></script>
+
+<script>
+
+const WEBCHAT_URL = "https://cognigy-endpoint-na1.nicecxone.com/6ecb69472b2b7ab8d94e3c5ab564f996b1d9cd35b6bc5c53100aa58f08bf6482";
+const VOICE_URL = "https://cognigy-endpoint-na1.nicecxone.com/8335448540dc28a1a246a042f5b36e1f0aa6811808a23e910f0b35cee6f3e5b9";
+const AVATAR_URL = "https://raw.githubusercontent.com/e-labelle/images/main/sophia_avatar.png";
+
+const assistant = document.getElementById("assistant");
+const assistantMenu = document.getElementById("assistantMenu");
+const assistantToggle = document.getElementById("assistantToggle");
+
+let chatOpen = false;
+let voiceActive = false;
+let inCall = false;
+let voiceTimer = null;
+let replyWaiters = [];
+let greetingPromise = null;
+// Kept in memory, not in sessionStorage: a reload (Ctrl-F5) starts a new
+// webchat session, which needs its own start message (change #42).
+let chatGreeted = false;
+
+/* ==========================
+   FLOATING ASSISTANT
+   ========================== */
+
+function updateAssistant(){
+    assistant.classList.toggle("is-hidden", chatOpen || voiceActive);
+}
+
+function setMenu(open){
+    assistantMenu.hidden = !open;
+    assistantToggle.setAttribute("aria-expanded", String(open));
+}
+
+assistantToggle.addEventListener("click", () => setMenu(assistantMenu.hidden));
+
+document.addEventListener("keydown", e => {
+    if(e.key === "Escape" && !assistantMenu.hidden){
+        setMenu(false);
+        assistantToggle.focus();
+    }
+});
+
+document.addEventListener("click", e => {
+    if(!assistantMenu.hidden && !assistant.contains(e.target)){
+        setMenu(false);
+    }
+});
+
+/* ==========================
+   CHAT
+   ========================== */
+
+const webchatReady = initWebchat(WEBCHAT_URL).then(webchat => {
+
+    webchat.registerAnalyticsService(event => {
+
+        switch(event.type){
+            case "webchat/open":
+                chatOpen = true;
+                break;
+            case "webchat/close":
+            case "webchat/minimize":
+                chatOpen = false;
+                break;
+            case "webchat/incoming-message":
+                chatGreeted = true;
+                replyWaiters.splice(0).forEach(resolve => resolve());
+                break;
+        }
+
+        updateAssistant();
+    });
+
+    return webchat;
+});
+
+function waitForReply(timeoutMs){
+    return new Promise(resolve => {
+        replyWaiters.push(resolve);
+        setTimeout(resolve, timeoutMs);
+    });
+}
+
+/*
+   The flow answers the first message of a session with its welcome
+   and only hands later messages to Sophia. Start every new session
+   with an invisible data-only message so the customer's first real
+   question is answered.
+*/
+function ensureGreeted(webchat){
+
+    if(chatGreeted){
+        return Promise.resolve();
+    }
+
+    if(!greetingPromise){
+        const reply = waitForReply(5000);
+        webchat.sendMessage("", { source:"website", action:"start" });
+        greetingPromise = reply;
+    }
+
+    return greetingPromise;
+}
+
+async function openChat(question){
+
+    setMenu(false);
+
+    const webchat = await webchatReady;
+
+    // open() toggles, so only call it while the chat is closed
+    if(!chatOpen){
+        webchat.open();
+    }
+
+    webchat.startConversation();
+
+    await ensureGreeted(webchat);
+
+    if(question){
+        webchat.sendMessage(question, { source:"website" });
+    }
+}
+
+/* ==========================
+   VOICE
+   ========================== */
+
+function setVoiceActive(active){
+    voiceActive = active;
+    document.body.classList.toggle("voice-active", active);
+    updateAssistant();
+}
+
+function onCallStarted(){
+    inCall = true;
+    clearTimeout(voiceTimer);
+    setVoiceActive(true);
+}
+
+function onCallEnded(){
+    inCall = false;
+    setVoiceActive(false);
+}
+
+function startVoice(){
+
+    setMenu(false);
+
+    const callButton = document.querySelector(".webrtc_widget_call_button");
+
+    if(!callButton){
+        return;
+    }
+
+    setVoiceActive(true);
+    callButton.click();
+
+    // Hand the page back if no call starts, e.g. when the consent dialog is declined
+    clearTimeout(voiceTimer);
+    voiceTimer = setTimeout(() => {
+        if(!inCall){
+            setVoiceActive(false);
+        }
+    }, 60000);
+}
+
+/* Fallback when the widget API is unavailable: watch for the call controls */
+function watchCallControls(){
+
+    let seen = false;
+
+    new MutationObserver(() => {
+
+        const active = Boolean(document.querySelector('[aria-label="End call"]'));
+
+        if(active && !seen){
+            seen = true;
+            onCallStarted();
+        }else if(!active && seen){
+            seen = false;
+            onCallEnded();
+        }
+
+    }).observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:["aria-label"] });
+}
+
+if(window.initWebRTCWidget){
+
+    Promise.resolve(window.initWebRTCWidget(VOICE_URL, {
+        ui:{ labels:{ callButton:"Call Sophia", endButton:"End call", listenLabel:"Sophia is listening" } }
+    })).then(widget => {
+
+        if(!widget || typeof widget.on !== "function"){
+            watchCallControls();
+            return;
+        }
+
+        if(typeof widget.updateSettings === "function"){
+            widget.updateSettings({
+                webrtcWidgetConfig:{
+                    label:"Sophia Voice Assistant",
+                    tagline:"AlpenBank AG · EN / FR",
+                    avatarLogoUrl:AVATAR_URL
+                }
+            });
+        }
+
+        widget.on("newRTCSession", event => {
+
+            const session = event && typeof event.on === "function" ? event : event && event.session;
+
+            onCallStarted();
+
+            if(session){
+                ["ended", "failed", "terminated"].forEach(name => session.on(name, onCallEnded));
+            }
+        });
+
+    }).catch(watchCallControls);
+}
+
+/* ==========================
+   BUTTONS
+   ========================== */
+
+document.addEventListener("click", e => {
+
+    const trigger = e.target.closest("[data-action]");
+
+    if(!trigger){
+        return;
+    }
+
+    e.preventDefault();
+
+    if(trigger.dataset.action === "chat"){
+        openChat(trigger.dataset.question);
+    }else if(trigger.dataset.action === "voice"){
+        startVoice();
+    }
+});
+
+</script>
+
+</body>
+</html>
